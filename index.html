@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c35">
+    <meta name="description" content="نور، رفيقك اليومي للذكر والصلاة. مواقيت الصلاة والقبلة والأذكار والسبحة.">
+    <title>نور — رفيقك اليومي</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="نور، الرئيسية">
+          <span class="brand-mark" aria-hidden="true">ن</span>
+          <span><strong>نور</strong><small>رفيقك اليومي</small></span>
+        </a>
+        <button class="location-button" id="settings-open" type="button" aria-label="إعدادات الموقع">
+          <span aria-hidden="true">⌖</span><span id="location-label">مكة المكرمة</span><span aria-hidden="true">⌄</span>
+        </button>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <section class="page active" id="page-home" aria-labelledby="greeting">
+          <div class="welcome-row">
+            <div><p class="eyebrow" id="gregorian-date"></p><h1 id="greeting">السلام عليكم</h1><p class="muted" id="hijri-date"></p></div>
+            <div class="sun-mark" aria-hidden="true">☼</div>
+          </div>
+          <article class="hero-card">
+            <div class="hero-top"><span class="pill"><span class="live-dot"></span> الصلاة القادمة</span><span id="next-prayer-name">—</span></div>
+            <div class="hero-time" id="countdown">--:--:--</div>
+            <p class="hero-caption">الوقت المتبقي للصلاة القادمة</p>
+            <div class="progress-track"><span id="prayer-progress"></span></div>
+            <div class="progress-meta"><span id="next-prayer-label">—</span><span id="next-prayer-time">--:--</span></div>
+          </article>
+          <section class="section-block">
+            <div class="section-heading"><div><p class="eyebrow">عبادات اليوم</p><h2>مواقيت الصلاة</h2></div><button class="text-button" id="settings-open-inline" type="button">تغيير الموقع</button></div>
+            <div class="prayer-list" id="prayer-list"></div>
+          </section>
+          <section class="section-block">
+            <div class="section-heading"><div><p class="eyebrow">وقفة إيمانية</p><h2>دعاء اليوم</h2></div><button class="icon-button" id="share-dua" type="button" aria-label="مشاركة الدعاء">↗</button></div>
+            <article class="quote-card"><span class="quote-mark" aria-hidden="true">۞</span><p id="daily-verse"></p><small id="daily-source"></small></article>
+          </section>
+          <section class="section-block">
+            <div class="section-heading"><div><p class="eyebrow">ابدأ بخطوة</p><h2>مساحتك اليومية</h2></div></div>
+            <div class="quick-grid">
+              <button class="quick-card" data-go="adhkar"><span class="quick-icon">◉</span><strong>الأذكار</strong><small>أذكار وأدعية</small></button>
+              <button class="quick-card" data-go="tasbih"><span class="quick-icon">◎</span><strong>السبحة</strong><small>وردك من التسبيح</small></button>
+              <button class="quick-card" data-go="qibla"><span class="quick-icon">✥</span><strong>اتجاه القبلة</strong><small>من موقعك الحالي</small></button>
+              <button class="quick-card" data-go="quiz"><span class="quick-icon">◇</span><strong>اختبر معرفتك</strong><small>أسئلة إسلامية</small></button>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" id="page-adhkar" aria-labelledby="adhkar-title">
+          <div class="page-heading"><p class="eyebrow">زاد يومك</p><h1 id="adhkar-title">الأذكار والأدعية</h1><p class="muted">اختر قسماً، واقرأ ما تيسّر لك.</p></div>
+          <div class="filter-row" id="dhikr-categories" aria-label="أقسام الأدعية"></div>
+          <div class="content-list" id="dhikr-list"><div class="empty-state">جارٍ تحميل الأدعية…</div></div>
+        </section>
+
+        <section class="page" id="page-tasbih" aria-labelledby="tasbih-title">
+          <div class="page-heading"><p class="eyebrow">اذكر الله في كل حين</p><h1 id="tasbih-title">السبحة الإلكترونية</h1><p class="muted">عدادك يُحفظ على هذا الجهاز.</p></div>
+          <div class="tasbih-panel">
+            <label class="sr-only" for="tasbih-phrase">الذكر</label>
+            <select id="tasbih-phrase"><option>سُبْحَانَ الله</option><option>الْحَمْدُ لِلَّه</option><option>اللَّهُ أَكْبَر</option><option>أَسْتَغْفِرُ الله</option><option>لا حَوْلَ وَلا قُوَّةَ إِلَّا بِالله</option><option>اللَّهُمَّ صَلِّ عَلَى مُحَمَّد</option></select>
+            <button class="tasbih-bead" id="tasbih-tap" type="button" aria-label="سبّح"><span class="tasbih-count" id="tasbih-count">0</span><span class="tasbih-word">تسبيحة</span></button>
+            <div class="tasbih-stats"><span><strong id="tasbih-goal">33</strong><small>الهدف</small></span><span><strong id="tasbih-rounds">0</strong><small>الجولات</small></span><span><strong id="tasbih-total">0</strong><small>المجموع</small></span></div>
+            <button class="subtle-button" id="tasbih-reset" type="button">إعادة العداد</button>
+          </div>
+        </section>
+
+        <section class="page" id="page-qibla" aria-labelledby="qibla-title">
+          <div class="page-heading"><p class="eyebrow">على طريق مكة</p><h1 id="qibla-title">اتجاه القبلة</h1><p class="muted" id="qibla-location">من موقعك المحدد</p></div>
+          <div class="compass-card">
+            <div class="compass" id="compass"><span class="compass-north">ش</span><span class="compass-east">ق</span><span class="compass-south">ج</span><span class="compass-west">غ</span><div class="compass-needle" id="compass-needle"><span>▲</span></div><div class="kaaba-marker">◆</div><div class="compass-center">ن</div></div>
+            <p class="compass-instruction" id="compass-instruction">زاوية القبلة من الشمال</p>
+            <div class="qibla-metrics"><span><strong id="qibla-bearing">—°</strong><small>زاوية القبلة</small></span><span><strong id="qibla-distance">— كم</strong><small>المسافة إلى مكة</small></span></div>
+            <button class="secondary-button" id="compass-enable" type="button">تفعيل بوصلة الجهاز</button>
+            <p class="small-note">تحتاج البوصلة إلى جهاز يدعم مستشعر الاتجاه. الزاوية المعروضة محسوبة من الشمال الجغرافي.</p>
+          </div>
+        </section>
+
+        <section class="page" id="page-quiz" aria-labelledby="quiz-title">
+          <div class="page-heading"><p class="eyebrow">معرفة وتدبّر</p><h1 id="quiz-title">اختبر معرفتك</h1><p class="muted">أسئلة من محتوى التطبيق الأصلي.</p></div>
+          <div class="quiz-card" id="quiz-card"><div class="empty-state">جارٍ تحميل الأسئلة…</div></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+        <button class="nav-item active" data-page="home" type="button"><span>⌂</span><small>الرئيسية</small></button>
+        <button class="nav-item" data-page="adhkar" type="button"><span>◉</span><small>الأذكار</small></button>
+        <button class="nav-item nav-emphasis" data-page="tasbih" type="button"><span>◎</span><small>السبحة</small></button>
+        <button class="nav-item" data-page="qibla" type="button"><span>✥</span><small>القبلة</small></button>
+        <button class="nav-item" data-page="quiz" type="button"><span>◇</span><small>المعرفة</small></button>
+      </nav>
+    </div>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="dialog-card" id="settings-form">
+        <div class="dialog-head"><div><p class="eyebrow">خصص تجربتك</p><h2 id="settings-title">الموقع وطريقة الحساب</h2></div><button class="icon-button" value="cancel" aria-label="إغلاق">×</button></div>
+        <label for="city-select">المدينة</label>
+        <select id="city-select">
+          <option value="21.4225,39.8262,مكة المكرمة">مكة المكرمة</option>
+          <option value="24.7136,46.6753,الرياض">الرياض</option>
+          <option value="21.4858,39.1925,جدة">جدة</option>
+          <option value="24.4539,54.3773,أبوظبي">أبوظبي</option>
+          <option value="25.2048,55.2708,دبي">دبي</option>
+          <option value="25.2854,51.531,الدوحة">الدوحة</option>
+          <option value="29.3759,47.9774,الكويت">الكويت</option>
+          <option value="30.0444,31.2357,القاهرة">القاهرة</option>
+          <option value="33.3152,44.3661,بغداد">بغداد</option>
+          <option value="33.5138,36.2765,دمشق">دمشق</option>
+          <option value="31.9539,35.9106,عمّان">عمّان</option>
+          <option value="33.8938,35.5018,بيروت">بيروت</option>
+          <option value="36.8065,10.1815,تونس">تونس</option>
+          <option value="34.0209,-6.8416,الرباط">الرباط</option>
+          <option value="51.5072,-0.1276,لندن">لندن</option>
+          <option value="40.7128,-74.006,نيويورك">نيويورك</option>
+        </select>
+        <label for="method-select">طريقة حساب الصلاة</label>
+        <select id="method-select"><option value="umm">أم القرى — مكة المكرمة</option><option value="mwl">رابطة العالم الإسلامي</option><option value="egypt">الهيئة المصرية العامة للمساحة</option></select>
+        <button class="secondary-button full-width" id="gps-button" type="button">استخدام موقعي الحالي</button>
+        <div class="dialog-actions"><button class="subtle-button" value="cancel" type="submit">إلغاء</button><button class="primary-button" id="save-settings" value="default" type="submit">حفظ الإعدادات</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

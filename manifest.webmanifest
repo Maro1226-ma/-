@@ -1,0 +1,15 @@
+{
+  "name": "نور — رفيقك اليومي",
+  "short_name": "نور",
+  "description": "مواقيت الصلاة والقبلة والأذكار والسبحة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f2",
+  "theme_color": "#123c35",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
