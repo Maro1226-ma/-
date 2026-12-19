@@ -1,0 +1,91 @@
+<resources>
+    <string name="app_name">نور</string>
+    <string name="app_tagline">رفيقك اليومي للذكر والصلاة</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_quran">القرآن</string>
+    <string name="nav_adhkar">الأذكار</string>
+    <string name="nav_tasbih">السبحة</string>
+    <string name="nav_explore">استكشف</string>
+    <string name="nav_qibla">القبلة</string>
+
+    <!-- Home -->
+    <string name="next_prayer_label">الصلاة القادمة</string>
+    <string name="remaining_time_label">الوقت المتبقي</string>
+    <string name="prayer_times_title">مواقيت الصلاة</string>
+    <string name="prayer_progress_format">%1$d من 5 صلوات اليوم</string>
+    <string name="verse_of_the_day">آية اليوم</string>
+    <string name="hadith_of_the_day">حديث اليوم</string>
+    <string name="share_action">مشاركة</string>
+    <string name="bookmark_action">حفظ في المفضلة</string>
+    <string name="settings_action">الإعدادات والمدينة</string>
+    <string name="quick_morning_adhkar">أذكار الصباح</string>
+    <string name="quick_evening_adhkar">أذكار المساء</string>
+    <string name="quick_qibla">بوصلة القبلة</string>
+    <string name="quick_tasbih">السبحة</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">بوصلة القبلة</string>
+    <string name="qibla_aligned">أنت الآن باتجاه القبلة المشرفة</string>
+    <string name="qibla_turn_hint">وجّه الهاتف نحو السهم الذهبي</string>
+    <string name="qibla_angle_label">زاوية القبلة</string>
+    <string name="qibla_distance_label">المسافة إلى مكة</string>
+    <string name="qibla_distance_km">%1$s كم</string>
+    <string name="qibla_heading_label">اتجاه الجهاز</string>
+    <string name="qibla_sensor_missing">جهاز الاستشعار المغناطيسي غير متوفر على هذا الجهاز. يمكنك الاعتماد على زاوية القبلة الموضّحة أعلاه نحو الشمال الجغرافي.</string>
+    <string name="qibla_calibration_tip">للحصول على أدق قراءة، حرّك الهاتف على شكل رقم 8 بعيداً عن المعادن.</string>
+
+    <!-- Adhkar -->
+    <string name="adhkar_title">الأذكار والأدعية</string>
+    <string name="adhkar_cat_morning">الصباح</string>
+    <string name="adhkar_cat_evening">المساء</string>
+    <string name="adhkar_cat_after_prayer">بعد الصلاة</string>
+    <string name="adhkar_cat_sleep">النوم</string>
+    <string name="adhkar_cat_quran">أدعية قرآنية</string>
+    <string name="adhkar_cat_favorites">المفضلة</string>
+    <string name="adhkar_reset_action">إعادة التعيين</string>
+    <string name="adhkar_reset_title">إعادة تعيين عداد الأذكار؟</string>
+    <string name="adhkar_reset_body">سيتم تصفير عدادات الأذكار في هذا القسم للبدء من جديد.</string>
+    <string name="adhkar_confirm">تأكيد</string>
+    <string name="adhkar_cancel">إلغاء</string>
+    <string name="adhkar_completed">مكتمل</string>
+    <string name="adhkar_empty_favorites">لم تُضف أي ذكر إلى المفضلة بعد. اضغط على أيقونة القلب لحفظ الأذكار والأدعية القريبة من قلبك.</string>
+
+    <!-- Tasbih -->
+    <string name="tasbih_title">السبحة الإلكترونية</string>
+    <string name="tasbih_tap_hint">اضغط في أي مكان داخل الحلقة للتسبيح</string>
+    <string name="tasbih_goal_label">الهدف</string>
+    <string name="tasbih_unlimited">مفتوح</string>
+    <string name="tasbih_rounds_label">الجولات</string>
+    <string name="tasbih_lifetime_label">المجموع الكلي</string>
+    <string name="tasbih_reset_counter">تصفير العداد</string>
+    <string name="tasbih_add_custom">إضافة ذكر جديد</string>
+    <string name="tasbih_custom_hint">اكتب الذكر هنا…</string>
+    <string name="tasbih_save">حفظ</string>
+    <string name="tasbih_haptics">الاهتزاز</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الموقع والإعدادات</string>
+    <string name="settings_location_section">المدينة والموقع</string>
+    <string name="settings_use_gps">استخدام موقعي الحالي (GPS)</string>
+    <string name="settings_gps_loading">جارٍ تحديد الموقع…</string>
+    <string name="settings_gps_denied">تعذّر الوصول للموقع. يمكنك اختيار مدينتك من القائمة أدناه.</string>
+    <string name="settings_gps_unavailable">خدمة الموقع غير متوفرة حالياً، اختر مدينتك يدوياً.</string>
+    <string name="settings_method_section">طريقة الحساب</string>
+    <string name="settings_theme_section">المظهر</string>
+    <string name="theme_system">تلقائي</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="method_umm_al_qura">أم القرى (مكة المكرمة)</string>
+    <string name="method_mwl">رابطة العالم الإسلامي</string>
+    <string name="method_egypt">الهيئة المصرية العامة للمساحة</string>
+</resources>
