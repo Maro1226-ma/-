@@ -27,8 +27,16 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare static site
+        run: |
+          mkdir -p _site/app/src/main/assets
+          cp index.html styles.css app.js manifest.webmanifest favicon.svg sw.js _site/
+          cp app/src/main/assets/*.json _site/app/src/main/assets/
+          touch _site/.nojekyll
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
